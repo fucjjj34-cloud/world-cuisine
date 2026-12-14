@@ -26,6 +26,13 @@
   --size-2xl: 68px;
   --lh-body: 1.618;
   --measure: 70ch;
+  --col-main-fr: 1.618fr; /* то же φ для колонок grid: текст 1,618 : фото 1 на страницах рецептов */
+  --media-w: 377px; /* число Фибоначчи: ширина фото рецепта; при пропорции 1 : φ высота 610px (тоже Фибоначчи) */
+  --container-max: 1440px; /* ширина контента по заданию */
+
+  /* Не из шкалы φ — это технические пороги, а не пропорции */
+  --card-min: 280px; /* минимальная ширина карточки: на 375px она помещается в одну колонку */
+  --table-min: 540px; /* меньше этой ширины столбцы таблицы нечитаемы, дальше она скроллится в .table-wrap */
 
   /* Палитра: бумага, терракота, олива */
   --bg-paper: #f7f3ea;
@@ -70,7 +77,6 @@ body {
   background-color: var(--bg-paper);
   background-image: radial-gradient(rgba(88, 107, 67, 0.045) 1px, transparent 0);
   background-size: 21px 21px;
-  overflow-x: hidden;
 }
 
 /* Для элементов управления, таблиц и форм — чистый читаемый гротеск */
@@ -113,7 +119,7 @@ textarea:focus-visible {
 /* Контейнер */
 .container {
   width: 100%;
-  max-width: 1440px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding-inline: var(--space-4);
 }
@@ -154,8 +160,8 @@ textarea:focus-visible {
 }
 
 .brand img {
-  width: 42px;
-  height: 42px;
+  width: var(--size-xl);
+  height: var(--size-xl);
   object-fit: cover;
   border-radius: var(--space-1);
   border: 1px solid var(--border-olive);
@@ -215,7 +221,6 @@ textarea:focus-visible {
   border: 1px solid var(--border-paper);
   border-radius: var(--space-3);
   overflow: hidden;
-  min-height: 524px;
   margin-block: var(--space-3) var(--space-4);
   box-shadow: var(--shadow-soft);
 }
@@ -233,6 +238,7 @@ textarea:focus-visible {
 .hero-golden__side {
   position: relative;
   flex: 0 0 var(--side-col);
+  aspect-ratio: 1 / var(--phi); /* фото 1 : 1,618 — высота баннера считается от ширины колонки */
   background-color: var(--bg-olive-soft);
   border-left: 1px solid var(--border-olive);
   display: flex;
@@ -290,7 +296,7 @@ p + p {
 .grid-cards,
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
   gap: var(--space-3);
 }
 
@@ -308,7 +314,6 @@ p + p {
 }
 
 .card:hover {
-  transform: translateY(-3px);
   box-shadow: var(--shadow-soft);
   border-top-color: var(--terracotta);
 }
@@ -323,7 +328,7 @@ p + p {
 
 /* Фото на страницах рецептов */
 .section > .card__media {
-  max-width: 460px;
+  max-width: var(--media-w);
   margin-block: var(--space-3);
 }
 
@@ -331,7 +336,7 @@ p + p {
 @media (min-width: 901px) {
   .section:has(> .card__media) {
     display: grid;
-    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, var(--col-main-fr)) minmax(0, 1fr);
     column-gap: var(--space-4);
     align-content: start;
   }
@@ -412,7 +417,7 @@ p + p {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 540px;
+  min-width: var(--table-min);
 }
 
 th,
@@ -468,7 +473,7 @@ tbody tr:hover {
 .counter-number {
   font-size: var(--size-xl);
   font-weight: 700;
-  color: #d4af37;
+  color: var(--terracotta-dark);
 }
 
 /* Подвал */
@@ -497,6 +502,7 @@ tbody tr:hover {
   }
 
   .hero-golden__side {
+    aspect-ratio: auto;
     border-left: none;
     border-top: 1px solid var(--border-olive);
   }
@@ -533,10 +539,6 @@ tbody tr:hover {
 @media (max-width: 375px) {
   .hero-golden__main {
     padding: var(--space-3);
-  }
-
-  h1 {
-    font-size: 34px;
   }
 
   .btn {
@@ -611,8 +613,8 @@ tbody tr:hover {
     justify-content: space-between;
     align-items: baseline;
     border-bottom: 2px solid #3f4e2f;
-    padding-bottom: 8px;
-    margin-bottom: 14px;
+    padding-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
   }
 
   .recipe-print-sheet__brand {
@@ -630,22 +632,22 @@ tbody tr:hover {
   .recipe-print-sheet__badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
   }
 
   .recipe-print-sheet__badge {
     border: 1px solid #cdd6c2;
     background: #eef2e8;
     color: #3f4e2f;
-    border-radius: 6px;
-    padding: 3px 10px;
+    border-radius: var(--space-1);
+    padding: var(--space-1) var(--space-2);
     font-size: 9.5pt;
     font-weight: 600;
   }
 
   .recipe-print-sheet__desc {
-    margin-bottom: 14px;
+    margin-bottom: var(--space-2);
     font-size: 10.5pt;
     color: #232621;
     max-width: none;
@@ -660,7 +662,7 @@ tbody tr:hover {
 
   .recipe-print-sheet__table th,
   .recipe-print-sheet__table td {
-    padding: 6px 8px;
+    padding: var(--space-1);
     border: 1px solid #dfd6c5;
     text-align: left;
     vertical-align: top;
@@ -674,42 +676,42 @@ tbody tr:hover {
   .recipe-print-sheet__title {
     font-size: 20pt;
     line-height: 1.2;
-    margin-bottom: 14px;
+    margin-bottom: var(--space-2);
     color: #1f231e;
   }
 
   .recipe-print-sheet__grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: var(--space-2);
   }
 
   .recipe-print-sheet__box {
     border: 1px solid #d5ccb9;
-    border-radius: 6px;
-    padding: 12px 16px;
+    border-radius: var(--space-1);
+    padding: var(--space-2) var(--space-3);
     background: #fffdf9;
     break-inside: avoid;
   }
 
   .recipe-print-sheet__box h2 {
     font-size: 13pt;
-    margin-bottom: 8px;
-    padding-bottom: 4px;
+    margin-bottom: var(--space-1);
+    padding-bottom: var(--space-1);
     border-bottom: 1px solid #cdd6c2;
     color: #3f4e2f;
   }
 
   .recipe-print-sheet__box ul,
   .recipe-print-sheet__box ol {
-    padding-left: 20px;
+    padding-left: var(--space-3);
     display: grid;
-    gap: 5px;
+    gap: var(--space-1);
   }
 
   .recipe-print-sheet__footer {
-    margin-top: 16px;
-    padding-top: 8px;
+    margin-top: var(--space-3);
+    padding-top: var(--space-1);
     border-top: 1px solid #dfd6c5;
     font-size: 9.5pt;
     color: #555c50;
