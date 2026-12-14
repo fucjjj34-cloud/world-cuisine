@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кухни мира - рецепты, десерты и напитки</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .video-embed-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--space-1);
+      overflow: hidden;
+      background: #111;
+    }
+    .video-embed-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img
+          src="./images/logo.jpg"
+          alt="Логотип проекта Кухни мира"
+        />
+        <span>Кухни мира</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация" data-main-nav>
+        <a href="./index.html" class="active">Главная</a>
+        <a href="./cuisines/index.html">Кухни мира</a>
+        <a href="./recipes/index.html">Рецепты</a>
+        <a href="./recipes/french/desserts.html">Десерты</a>
+        <a href="./recipes/drinks/drinks.html">Напитки</a>
+        <a href="./gallery/index.html">Галерея</a>
+        <a href="./about/index.html">О проекте</a>
+        <a href="./about/contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Обоснование пропорций золотого сечения: главный баннер построен в соотношении 61,8% и 38,2% по формуле золотого сечения (φ ≈ 1,618), чтобы визуально выделить текст и призыв к действию без перегрузки кадра.
+         Типографическая шкала от 16 px с шагом около 1,618 и межстрочным интервалом 1,618 задаёт чёткую иерархию и комфортное чтение.
+         Отступы взяты из ряда Фибоначчи (8, 13, 21, 34, 55, 89 px) для единого ритма, а карточки изображений кадрируются в пропорции 1 : 1,618 через aspect-ratio и object-fit: cover.
+         На узких экранах колонки складываются через медиазапросы, сохраняя читаемость и ритм без горизонтальной прокрутки. -->
+
+    <!-- Главный баннер -->
+    <section class="hero-golden" aria-label="Главный баннер">
+      <div class="hero-golden__main">
+        <h1>Кухни мира: рецепты, десерты и напитки</h1>
+        <p>
+          Удобный кулинарный путеводитель, где традиции разных регионов связаны с
+          конкретными рецептами. Выбирайте кухню по настроению, заглядывайте в отдельные
+          рубрики десертов и напитков и скачивайте карточки рецептов в PDF.
+        </p>
+        <div class="cross-links__list">
+          <a class="btn btn--primary" href="./recipes/index.html">Смотреть рецепты</a>
+          <a class="btn btn--secondary" href="./cuisines/index.html">Кухни мира</a>
+        </div>
+      </div>
+
+      <div class="hero-golden__side">
+        <img
+          src="./images/ratatouille.jpg"
+          alt="Сервировка блюд и напитков разных кухонь"
+          onerror="this.src='https://placehold.co/550x890/eef2e8/3f4e2f?text=Кухни+мира';"
+        />
+      </div>
+    </section>
+
+    <!-- Основные разделы и отдельные рубрики -->
+    <section class="section" aria-labelledby="rubrics-heading">
+      <h2 id="rubrics-heading" class="section-title">Разделы и рубрики</h2>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Кухни мира</h3>
+          <p>
+            Европейская, азиатская, американская и русская кухни: характерные продукты,
+            техники приготовления и переходы к блюдам.
+          </p>
+          <a class="btn btn--secondary" href="./cuisines/index.html">Открыть кухни</a>
+        </article>
+
+        <article class="card">
+          <h3>Рецепты (основные блюда)</h3>
+          <p>
+            Пошаговые рецепты разных стран (по два блюда в кухнях Франции, Италии, Китая,
+            Японии, Индии и Мексики) с ингредиентами, временем готовки и выгрузкой в PDF.
+          </p>
+          <a class="btn btn--secondary" href="./recipes/index.html">Все рецепты</a>
+        </article>
+
+        <article class="card">
+          <h3>Рубрика «Десерты»</h3>
+          <p>
+            Сладкие блюда и десертные рецепты (ванильный крем и тёплые яблоки с корицей и
+            мёдом) вынесены в отдельную рубрику с карточками в PDF.
+          </p>
+          <a class="btn btn--primary" href="./recipes/french/desserts.html">Перейти в десерты</a>
+        </article>
+
+        <article class="card">
+          <h3>Рубрика «Напитки»</h3>
+          <p>
+            Ягодный морс, пряный цитрусово-имбирный напиток и освежающий лимонад с огурцом и
+            мятой собраны в отдельной рубрике с пропорциями, шагами приготовления и PDF.
+          </p>
+          <a class="btn btn--primary" href="./recipes/drinks/drinks.html">Перейти в напитки</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Понятная таблица «Подбор по сценарию» -->
+    <section class="section" aria-labelledby="guide-table-heading">
+      <h2 id="guide-table-heading" class="section-title">Подбор по сценарию: с чего начать</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ваша задача</th>
+              <th>Что подойдёт лучше всего</th>
+              <th>Куда перейти</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Быстро приготовить ужин или закуску дома</td>
+              <td>Пошаговые рецепты разных стран (по 2 блюда в каждом разделе) с временем и пропорциями</td>
+              <td><a href="./recipes/index.html">К рецептам блюд</a></td>
+            </tr>
+            <tr>
+              <td>Подобрать сладкое к чаю</td>
+              <td>Рубрика «Десерты» (ванильный крем и тёплые яблоки с корицей и мёдом)</td>
+              <td><a href="./recipes/french/desserts.html">В рубрику «Десерты»</a></td>
+            </tr>
+            <tr>
+              <td>Освежить или согреть за трапезой</td>
+              <td>Рубрика «Напитки» (ягодный морс, пряный цитрусово-имбирный напиток, лимонад с огурцом и мятой)</td>
+              <td><a href="./recipes/drinks/drinks.html">В рубрику «Напитки»</a></td>
+            </tr>
+            <tr>
+              <td>Изучить традиции и продукты региона</td>
+              <td>Обзоры европейской, азиатской, американской и русской кухонь</td>
+              <td><a href="./cuisines/index.html">К кухням мира</a></td>
+            </tr>
+            <tr>
+              <td>Сохранить рецепт для готовки без интернета</td>
+              <td>В каждом рецепте есть кнопка скачивания карточки в PDF</td>
+              <td><a href="./recipes/index.html">К рецептам</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Видеоматериалы -->
+    <section class="section" aria-labelledby="video-heading">
+      <h2 id="video-heading" class="section-title">Видео о кулинарных традициях</h2>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Вступление и культура вкуса</h3>
+          <p>
+            О культуре домашней еды, подаче блюд, соусах и работе со специями.
+          </p>
+          <div class="video-embed-wrap">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/dF6UNqCf7Wg"
+              title="Кухня - не просто место, где мы едим: она формирует нашу культуру вкуса"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p style="margin-top: var(--space-2);">
+            <a href="https://www.youtube.com/watch?v=dF6UNqCf7Wg" target="_blank" rel="noopener noreferrer">Открыть видео на YouTube</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Уличная еда и открытый огонь</h3>
+          <p>
+            Процесс готовки на углях, специи и подача в свежем лаваше.
+          </p>
+          <div class="video-embed-wrap">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/YqrIQFMSG0s"
+              title="УЛИЧНАЯ ЕДА ЕРЕВАНА - ВСЯ ПРАВДА!"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p style="margin-top: var(--space-2);">
+            <a href="https://www.youtube.com/watch?v=YqrIQFMSG0s" target="_blank" rel="noopener noreferrer">Открыть видео на YouTube</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Подача и домашние блюда</h3>
+          <p>
+            Сервировка и оформление тарелки для домашнего ужина.
+          </p>
+          <div class="video-embed-wrap">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/laJxHZvf3tk"
+              title="Plating paprika salmon with rice"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p style="margin-top: var(--space-2);">
+            <a href="https://www.youtube.com/watch?v=laJxHZvf3tk" target="_blank" rel="noopener noreferrer">Открыть видео на YouTube</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Логичные перекрёстные ссылки -->
+    <section class="cross-links" aria-label="Связанные разделы">
+      <h3>Связанные разделы и рубрики</h3>
+      <div class="cross-links__list">
+        <a class="btn btn--secondary" href="./cuisines/european.html">Европейская кухня</a>
+        <a class="btn btn--secondary" href="./recipes/french/desserts.html">Десерты</a>
+        <a class="btn btn--secondary" href="./recipes/drinks/drinks.html">Напитки</a>
+        <a class="btn btn--secondary" href="./gallery/index.html">Фотогалерея</a>
+        <a class="btn btn--secondary" href="./about/index.html">О сайте</a>
+        <a class="btn btn--secondary" href="./about/contacts.html">Связаться с нами</a>
+      </div>
+    </section>
+
+    <!-- Заметки читателя (счётчик визитов на localStorage) -->
+    <section class="counter-widget" data-visit-counter aria-label="Заметки читателя">
+      <h3>Заметки читателя</h3>
+      <p>
+        Здесь сохраняется ваша личная статистика возвращений на сайт: удобно отслеживать,
+        как часто вы заглядываете за новыми идеями к обеду или ужину.
+      </p>
+      <p>Сегодня: <strong data-today-date></strong></p>
+
+      <p>
+        Визитов сегодня:
+        <span class="counter-number" data-today-box>
+          <span data-today-count>0</span> <span data-today-word>раз</span>
+        </span>
+      </p>
+      <div class="cross-links__list" style="margin-top: var(--space-1);">
+        <button type="button" class="btn btn--secondary" data-dec-btn>Уменьшить на 1</button>
+        <button type="button" class="btn btn--secondary" data-reset-btn>Сбросить счётчик</button>
+      </div>
+      <p data-skip-note style="display: none;">Обновление не засчитано: с прошлого визита прошло меньше 30 сек.</p>
+
+      <p style="margin-top: var(--space-3);">
+        Всего визитов за всё время:
+        <span class="counter-number" data-total-box>
+          <span data-total-count>0</span> <span data-total-word>раз</span>
+        </span>
+      </p>
+
+      <div data-name-form-block style="margin-top: var(--space-3);">
+        <form data-name-form class="cross-links__list">
+          <input
+            type="text"
+            data-name-input
+            placeholder="Как к вам обращаться?"
+            maxlength="30"
+            style="padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border-paper);"
+          />
+          <button type="submit" class="btn btn--primary">Сохранить имя</button>
+        </form>
+        <p data-name-error style="color: var(--terracotta-dark); margin-top: 8px;"></p>
+      </div>
+
+      <div data-greeting-block style="display: none; margin-top: var(--space-3);">
+        <p data-greeting-text></p>
+      </div>
+
+      <button type="button" class="btn btn--secondary" data-forget-btn style="margin-top: var(--space-2);">
+        Забыть меня
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Проект «Кухни мира» - рецепты, десерты и напитки.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

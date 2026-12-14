@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Дизайн-система «Кухни мира»: тёплая классика (бумага, терракота, олива)
+   - Золотое сечение (φ ≈ 1.618): сетка 61.8% / 38.2%, межстрочный ритм 1.618
+   - Типографика от базового кегля 16px: 16 -> 26 -> 42 -> 68px
+   - Отступы и радиусы по ряду Фибоначчи: 8, 13, 21, 34, 55, 89px
+   ========================================================================== */
+
+:root {
+  /* Золотое сечение и пропорции колонок */
+  --phi: 1.618;
+  --main-col: 61.8%;
+  --side-col: 38.2%;
+
+  /* Шкала отступов Фибоначчи */
+  --space-1: 8px;
+  --space-2: 13px;
+  --space-3: 21px;
+  --space-4: 34px;
+  --space-5: 55px;
+  --space-6: 89px;
+
+  /* Типографическая шкала от 16px */
+  --size-base: 16px;
+  --size-lg: 26px;
+  --size-xl: 42px;
+  --size-2xl: 68px;
+  --lh-body: 1.618;
+  --measure: 70ch;
+
+  /* Палитра: бумага, терракота, олива */
+  --bg-paper: #f7f3ea;
+  --bg-paper-warm: #efe8da;
+  --bg-card: #fffdf9;
+  --bg-olive-soft: #eef2e8;
+
+  --ink-main: #232621;
+  --ink-muted: #555c50;
+
+  --terracotta: #c45732;
+  --terracotta-dark: #9c3f20;
+  --terracotta-soft: #f9e8e1;
+
+  --olive: #586b43;
+  --olive-dark: #3f4e2f;
+
+  --border-paper: #dfd6c5;
+  --border-olive: #cdd6c2;
+  --shadow-soft: 0 13px 34px rgba(35, 38, 33, 0.06);
+  --shadow-card: 0 8px 21px rgba(35, 38, 33, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--size-base);
+  line-height: var(--lh-body);
+  color: var(--ink-main);
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(rgba(88, 107, 67, 0.045) 1px, transparent 0);
+  background-size: 21px 21px;
+  overflow-x: hidden;
+}
+
+/* Для элементов управления, таблиц и форм — чистый читаемый гротеск */
+button,
+input,
+textarea,
+select,
+table,
+.main-nav,
+.breadcrumbs,
+.badge {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--terracotta-dark);
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--olive-dark);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 2px;
+}
+
+/* Контейнер */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: var(--space-4);
+}
+
+/* Шапка и навигация */
+.site-header {
+  background-color: var(--bg-card);
+  border-bottom: 2px solid var(--border-paper);
+  padding-block: var(--space-3);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 13px rgba(35, 38, 33, 0.04);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: var(--size-lg);
+  color: var(--ink-main);
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+  color: var(--terracotta-dark);
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: var(--space-1);
+  border: 1px solid var(--border-olive);
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.main-nav a {
+  color: var(--ink-main);
+  font-weight: 500;
+  font-size: var(--size-base);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--space-1);
+  border: 1px solid transparent;
+}
+
+.main-nav a:hover {
+  background-color: var(--bg-olive-soft);
+  border-color: var(--border-olive);
+  color: var(--olive-dark);
+  text-decoration: none;
+}
+
+.main-nav a.active {
+  background-color: var(--terracotta-soft);
+  border-color: rgba(196, 87, 50, 0.35);
+  color: var(--terracotta-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Хлебные крошки */
+.breadcrumbs {
+  padding-block: var(--space-3);
+  font-size: var(--size-base);
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.breadcrumbs a {
+  color: var(--olive-dark);
+  font-weight: 500;
+}
+
+/* Hero по золотому сечению: 61.8% / 38.2% */
+.hero-golden {
+  display: flex;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-paper);
+  border-radius: var(--space-3);
+  overflow: hidden;
+  min-height: 524px;
+  margin-block: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-golden__main {
+  flex: 0 0 var(--main-col);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-paper-warm) 100%);
+}
+
+.hero-golden__side {
+  position: relative;
+  flex: 0 0 var(--side-col);
+  background-color: var(--bg-olive-soft);
+  border-left: 1px solid var(--border-olive);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-golden__side img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Типографическая иерархия */
+h1 {
+  font-size: var(--size-2xl);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-main);
+}
+
+h2 {
+  font-size: var(--size-xl);
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+  color: var(--olive-dark);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--border-olive);
+}
+
+.section:has(> .card__media) > h2:not(:first-child) {
+  margin-top: var(--space-4);
+}
+
+h3 {
+  font-size: var(--size-lg);
+  line-height: 1.3;
+  margin-bottom: var(--space-2);
+  color: var(--ink-main);
+}
+
+p {
+  max-width: var(--measure);
+  color: var(--ink-main);
+}
+
+p + p {
+  margin-top: var(--space-2);
+}
+
+/* Секции и сетки */
+.section {
+  padding-block: var(--space-4);
+}
+
+.grid-cards,
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-paper);
+  border-top: 4px solid var(--olive);
+  border-radius: var(--space-2);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+  border-top-color: var(--terracotta);
+}
+
+.card__media {
+  aspect-ratio: 1 / var(--phi);
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--space-1);
+  border: 1px solid var(--border-paper);
+}
+
+/* Фото на страницах рецептов */
+.section > .card__media {
+  max-width: 460px;
+  margin-block: var(--space-3);
+}
+
+/* Страницы рецептов: текст и фото по золотому сечению */
+@media (min-width: 901px) {
+  .section:has(> .card__media) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-content: start;
+  }
+
+  .section:has(> .card__media) > .card__media + h2 {
+    margin-top: var(--space-4);
+  }
+
+  .section:has(> .card__media) > * {
+    grid-column: 1;
+  }
+
+  /* Фото начинается с 4-й строки (на уровне «Ингредиентов»), а не с заголовка рецепта */
+  .section:has(> .card__media) > .card__media {
+    grid-column: 2;
+    grid-row: 4 / span 20;
+    align-self: start;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--space-1);
+  border: 1px solid transparent;
+  font-size: var(--size-base);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn--primary {
+  background-color: var(--terracotta);
+  color: #fffdf9;
+  border-color: var(--terracotta-dark);
+}
+
+.btn--primary:hover {
+  background-color: var(--terracotta-dark);
+  color: #fffdf9;
+  text-decoration: none;
+}
+
+.btn--secondary {
+  background-color: var(--bg-olive-soft);
+  color: var(--olive-dark);
+  border-color: var(--border-olive);
+}
+
+.btn--secondary:hover {
+  background-color: var(--olive);
+  color: #fffdf9;
+  border-color: var(--olive-dark);
+  text-decoration: none;
+}
+
+/* Таблицы */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-paper);
+  border-radius: var(--space-2);
+  box-shadow: var(--shadow-card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+th,
+td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--border-paper);
+}
+
+th {
+  background-color: var(--bg-olive-soft);
+  color: var(--olive-dark);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-olive);
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(239, 232, 218, 0.35);
+}
+
+tbody tr:hover {
+  background-color: var(--terracotta-soft);
+}
+
+/* Перекрёстные ссылки */
+.cross-links {
+  background-color: var(--bg-olive-soft);
+  border: 1px solid var(--border-olive);
+  border-left: 5px solid var(--olive);
+  border-radius: var(--space-2);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.cross-links__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Виджет счётчика на localStorage */
+.counter-widget {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-paper);
+  border-top: 4px solid var(--terracotta);
+  border-radius: var(--space-2);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+  box-shadow: var(--shadow-card);
+}
+
+.counter-number {
+  font-size: var(--size-xl);
+  font-weight: 700;
+  color: #d4af37;
+}
+
+/* Подвал */
+.site-footer {
+  background-color: var(--bg-paper-warm);
+  border-top: 2px solid var(--border-paper);
+  padding-block: var(--space-4);
+  margin-top: var(--space-5);
+  color: var(--ink-muted);
+}
+
+/* Адаптивность: 900px / 768px / 375px */
+@media (max-width: 900px) {
+  .site-header {
+    position: static;
+  }
+
+  .hero-golden {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hero-golden__main,
+  .hero-golden__side {
+    flex: 1 1 auto;
+  }
+
+  .hero-golden__side {
+    border-left: none;
+    border-top: 1px solid var(--border-olive);
+  }
+
+  .hero-golden__side img {
+    position: static;
+    height: auto;
+    aspect-ratio: var(--phi) / 1;
+  }
+
+  .hero-golden__main {
+    padding: var(--space-4);
+  }
+
+  h1 {
+    font-size: var(--size-xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: var(--space-3);
+  }
+
+  .section {
+    padding-block: var(--space-3);
+  }
+
+  h2 {
+    font-size: var(--size-lg);
+  }
+}
+
+@media (max-width: 375px) {
+  .hero-golden__main {
+    padding: var(--space-3);
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Одинаковые карточки: заголовки, тексты и кнопки стоят на одном уровне в ряду */
+.grid-cards > .card,
+.card-grid > .card,
+.card-grid > .card > .card__body {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: var(--space-2);
+}
+
+.grid-cards > .card:has(> :nth-child(3):last-child),
+.card-grid > .card > .card__body,
+.card-grid > .card:has(> .card__body:only-child) {
+  grid-row: span 3;
+}
+
+.grid-cards > .card:has(> :nth-child(2):last-child) {
+  grid-row: span 2;
+}
+
+.card p {
+  margin: 0;
+  align-self: start;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.card .btn {
+  align-self: end;
+  justify-self: stretch;
+}
+
+/* Карточка рецепта для сохранения в PDF и печати */
+.recipe-print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1f231e !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  body > *:not(#wc-recipe-print-sheet) {
+    display: none !important;
+  }
+
+  .recipe-print-sheet {
+    display: block !important;
+    max-width: 100%;
+    color: #1f231e;
+  }
+
+  .recipe-print-sheet__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #3f4e2f;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .recipe-print-sheet__brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #3f4e2f;
+  }
+
+  .recipe-print-sheet__meta {
+    font-size: 10pt;
+    color: #555c50;
+  }
+
+  .recipe-print-sheet__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .recipe-print-sheet__badge {
+    border: 1px solid #cdd6c2;
+    background: #eef2e8;
+    color: #3f4e2f;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 9.5pt;
+    font-weight: 600;
+  }
+
+  .recipe-print-sheet__desc {
+    margin-bottom: 14px;
+    font-size: 10.5pt;
+    color: #232621;
+    max-width: none;
+  }
+
+  .recipe-print-sheet__table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    font-size: 10pt;
+  }
+
+  .recipe-print-sheet__table th,
+  .recipe-print-sheet__table td {
+    padding: 6px 8px;
+    border: 1px solid #dfd6c5;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .recipe-print-sheet__table th {
+    background: #eef2e8;
+    color: #3f4e2f;
+  }
+
+  .recipe-print-sheet__title {
+    font-size: 20pt;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    color: #1f231e;
+  }
+
+  .recipe-print-sheet__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .recipe-print-sheet__box {
+    border: 1px solid #d5ccb9;
+    border-radius: 6px;
+    padding: 12px 16px;
+    background: #fffdf9;
+    break-inside: avoid;
+  }
+
+  .recipe-print-sheet__box h2 {
+    font-size: 13pt;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #cdd6c2;
+    color: #3f4e2f;
+  }
+
+  .recipe-print-sheet__box ul,
+  .recipe-print-sheet__box ol {
+    padding-left: 20px;
+    display: grid;
+    gap: 5px;
+  }
+
+  .recipe-print-sheet__footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #dfd6c5;
+    font-size: 9.5pt;
+    color: #555c50;
+  }
+}

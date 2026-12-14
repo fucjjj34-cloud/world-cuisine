@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рецепты — Кухни мира</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img
+          src="../images/logo.png"
+          alt="Логотип проекта Кухни мира"
+          onerror="this.src='https://placehold.co/42x42/eef2e8/3f4e2f?text=KM';"
+        />
+        <span>Кухни мира</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация" data-main-nav>
+        <a href="../index.html">Главная</a>
+        <a href="../cuisines/index.html">Кухни мира</a>
+        <a href="./index.html" class="active">Рецепты</a>
+        <a href="./french/desserts.html">Десерты</a>
+        <a href="./drinks/drinks.html">Напитки</a>
+        <a href="../gallery/index.html">Галерея</a>
+        <a href="../about/index.html">О проекте</a>
+        <a href="../about/contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Главная</a>
+      <span>/</span>
+      <span>Рецепты</span>
+    </div>
+
+    <section class="section">
+      <h1>Каталог рецептов</h1>
+      <p>
+        Основные блюда по странам (по два рецепта в каждой кухне), а также отдельные
+        рубрики десертов и напитков. На каждой странице есть ингредиенты, пошаговые
+        действия и скачивание PDF.
+      </p>
+
+      <div class="grid-cards" style="margin-top: var(--space-3);">
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/ratatouille.jpg"
+            alt="Рататуй по-провански"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Франция';"
+          />
+          <h3>Рататуй по-провански</h3>
+          <p>Французская кухня - 45 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./french/french.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/french-onion-soup.jpg"
+            alt="Французский луковый суп с гренками и сыром"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Франция';"
+          />
+          <h3>Французский луковый суп с гренками и сыром</h3>
+          <p>Французская кухня - 40 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./french/french.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/pasta-basil.jpg"
+            alt="Паста с томатами и базиликом"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Италия';"
+          />
+          <h3>Паста с томатами и базиликом</h3>
+          <p>Итальянская кухня - 25 мин - 3 порции</p>
+          <a class="btn btn--primary" href="./italian/italy.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/italian-bruschetta.jpg"
+            alt="Брускетта с томатами, чесноком и базиликом"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Италия';"
+          />
+          <h3>Брускетта с томатами, чесноком и базиликом</h3>
+          <p>Итальянская кухня - 15 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./italian/italy.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/chinese-noodles.jpg"
+            alt="Лапша с овощами в соевом соусе"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Китай';"
+          />
+          <h3>Лапша с овощами в соевом соусе</h3>
+          <p>Китайская кухня - 25 мин - 3 порции</p>
+          <a class="btn btn--primary" href="./chinese/chinese.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/chinese-sweet-sour.jpg"
+            alt="Овощи в кисло-сладком соусе с рисом"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Китай';"
+          />
+          <h3>Овощи в кисло-сладком соусе с рисом</h3>
+          <p>Китайская кухня - 25 мин - 3 порции</p>
+          <a class="btn btn--primary" href="./chinese/chinese.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/japanese-bowl.jpg"
+            alt="Рисовая чаша с овощами и кунжутом"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Япония';"
+          />
+          <h3>Рисовая чаша с овощами и кунжутом</h3>
+          <p>Японская кухня - 30 мин - 2 порции</p>
+          <a class="btn btn--primary" href="./japanese/japanese.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/japanese-tamagoyaki.jpg"
+            alt="Японский свёрнутый омлет тамагояки"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Япония';"
+          />
+          <h3>Японский свёрнутый омлет тамагояки</h3>
+          <p>Японская кухня - 15 мин - 2 порции</p>
+          <a class="btn btn--primary" href="./japanese/japanese.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/indian-dal.jpg"
+            alt="Пряный дал из красной чечевицы"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Индия';"
+          />
+          <h3>Пряный дал из красной чечевицы</h3>
+          <p>Индийская кухня - 35 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./indian/indian.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/indian-jeera-rice.jpg"
+            alt="Пряный рис с кумином и зеленью (джира-пулао)"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Индия';"
+          />
+          <h3>Пряный рис с кумином и зеленью (джира-пулао)</h3>
+          <p>Индийская кухня - 25 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./indian/indian.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/mexican-tacos.jpg"
+            alt="Тако с фасолью, кукурузой и сальсой"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Мексика';"
+          />
+          <h3>Тако с фасолью, кукурузой и сальсой</h3>
+          <p>Мексиканская кухня - 25 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./mexican/mexican.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/mexican-quesadilla.jpg"
+            alt="Кесадилья с кукурузой, фасолью и сыром"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Мексика';"
+          />
+          <h3>Кесадилья с кукурузой, фасолью и сыром</h3>
+          <p>Мексиканская кухня - 20 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./mexican/mexican.html">Открыть рецепт</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/vanilla-dessert.jpg"
+            alt="Ванильный десертный крем"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Десерты';"
+          />
+          <h3>Ванильный десертный крем</h3>
+          <p>Рубрика «Десерты» - 20 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./french/desserts.html">К десерту</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/baked-apples-cinnamon.jpg"
+            alt="Тёплые яблоки с корицей и мёдом"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Десерты';"
+          />
+          <h3>Тёплые яблоки с корицей и мёдом</h3>
+          <p>Рубрика «Десерты» - 15 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./french/desserts.html">К десерту</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/berry-drink.jpg"
+            alt="Ягодный морс с мятой и цитрусом"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Напитки';"
+          />
+          <h3>Ягодный морс с мятой и цитрусом</h3>
+          <p>Рубрика «Напитки» - 20 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./drinks/drinks.html">К напитку</a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/ginger-citrus-drink.jpg"
+            alt="Пряный цитрусово-имбирный напиток"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Напитки';"
+          />
+          <h3>Пряный цитрусово-имбирный напиток</h3>
+          <p>Рубрика «Напитки» - 15 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./drinks/drinks.html">К напитку</a>
+        </article>
+        <article class="card">
+          <img
+            class="card__media"
+            src="../images/cucumber-mint-lemonade.jpg"
+            alt="Освежающий лимонад с огурцом и мятой"
+            onerror="this.src='https://placehold.co/400x647/eef2e8/3f4e2f?text=Напитки';"
+          />
+          <h3>Освежающий лимонад с огурцом и мятой</h3>
+          <p>Рубрика «Напитки» - 10 мин - 4 порции</p>
+          <a class="btn btn--primary" href="./drinks/drinks.html">К напитку</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="cross-links" aria-label="Перекрёстные ссылки">
+      <h3>Связанные разделы</h3>
+      <div class="cross-links__list">
+        <a class="btn btn--primary" href="./french/desserts.html">Рубрика «Десерты»</a>
+        <a class="btn btn--primary" href="./drinks/drinks.html">Рубрика «Напитки»</a>
+        <a class="btn btn--secondary" href="../cuisines/index.html">Кухни мира</a>
+        <a class="btn btn--secondary" href="../gallery/index.html">Галерея</a>
+        <a class="btn btn--secondary" href="../index.html">На главную</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="../index.html">Главная</a> - <a href="../cuisines/index.html">Кухни мира</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
